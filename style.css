@@ -12,6 +12,14 @@
   font-style: normal;
 }
 
+
+.libre-baskerville-headers {
+  font-family: "Libre Baskerville", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: italic;
+}
+
 body {
     background-color: rgb(247, 241, 222);
 }
@@ -28,7 +36,7 @@ body {
     background-color: rgb(176, 186, 153);
     width: 220px; /* Matches your original layout intent (100vw - 77vw = 23vw) */
     box-sizing: border-box; /* Keeps padding inside the 23vw width */
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
 }
 .name{
     font-family: "Libre Baskerville", serif;
@@ -52,4 +60,15 @@ body {
     text-align: center;
     font-family: "Cedarville Cursive", cursive;
     font-size: 30px;
+}
+.mainHeader{
+    font-family: "Libre Baskerville", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: italic;
+    color: black;
+    text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.4);
+}
+.mainText{
+    font-size: large;
 }
