@@ -41,6 +41,25 @@ const state = ["is", "was"];
 const stateIndex = Math.floor(Math.random() * state.length);
 const randState = state[stateIndex];
 
+const deaths = [
+    "Gang related shooting",
+    "THC-A overdose",
+    "Crushed by a vending machine",
+    "Drank too much Dr. Pepper",
+    "Killed by Herobrine",
+    "Narco-Terrorism",
+    "Assassinated for political beliefs",
+    "Cooked alive on a Blackstone™ Griddle",
+    "[Intentional Game Design]",
+    "Choked on baconbits",
+    "Accidental cremation",
+    "Jumped on like a Goomba",
+    "Firework related accident",
+    "Became a crockpot"
+];
+const deathIndex = Math.floor(Math.random() * deaths.length);
+const randDeath = deaths[deathIndex];
+
 // 1. Generate a random index (0, 1, or 2)
 const randomIndex = Math.floor(Math.random() * phrases.length);
 
@@ -55,7 +74,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (randState === "is") {
         subtext.textContent = "     ";
     } else {
-        subtext.textContent = "2010 - 2026";
+        subtext.textContent = `Cause of death: ${randDeath}`;
     }
 });
 
