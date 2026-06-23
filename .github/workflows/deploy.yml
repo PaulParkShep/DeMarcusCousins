@@ -1,0 +1,33 @@
+name: Remote Server Deploy
+
+# 1. Trigger the workflow on every push to the main branch
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    # 2. Run the deployment on a fresh Ubuntu virtual machine
+    runs-on: ubuntu-latest
+
+    steps:
+      # 3. Check out your code into the runner machine
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 4. (Optional) Build your project if needed (e.g., frontend frameworks)
+      # - name: Install Dependencies & Build
+      #   run: |
+      #     npm install
+      #     npm run build
+
+      # 5. Your SSH Deploy Action
+      - name: SSH Deploy
+        uses: easingthemes/ssh-deploy@v5.1.0
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.EC2_KEY }}
+          REMOTE_HOST: ${{ secrets.EC2_HOST }}
+          REMOTE_USER: ${{ secrets.EC2_USER }}
+          SOURCE: "dist/"          # Change to "." if deploying everything
+          TARGET: "/var/www/my-app" # Make sure this directory exists on your EC2
