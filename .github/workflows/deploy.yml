@@ -29,7 +29,7 @@ jobs:
       - name: Whitelist Runner IP
         run: |
           aws ec2 authorize-security-group-ingress \
-            --group-id sg-0123456789abcdef0 \
+            --group-id sg-08bad7906abf2022c \
             --protocol tcp \
             --port 22 \
             --cidr ${{ steps.ip.outputs.ipv4 }}/32
