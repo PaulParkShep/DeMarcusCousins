@@ -1,6 +1,5 @@
 name: Remote Server Deploy
 
-# 1. Trigger the workflow on every push to the main branch
 on:
   push:
     branches:
@@ -8,26 +7,50 @@ on:
 
 jobs:
   deploy:
-    # 2. Run the deployment on a fresh Ubuntu virtual machine
     runs-on: ubuntu-latest
-
     steps:
-      # 3. Check out your code into the runner machine
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # 4. (Optional) Build your project if needed (e.g., frontend frameworks)
-      # - name: Install Dependencies & Build
-      #   run: |
-      #     npm install
-      #     npm run build
+      # 1. Get the exact public IP of this specific GitHub runner
+      - name: Get GitHub Runner Public IP
+        id: ip
+        run: echo "ipv4=$(curl -s https://api.ipify.org)" >> $GITHUB_OUTPUT
 
-      # 5. Your SSH Deploy Action
+      # 2. Log into AWS CLI using your credentials
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_KEY }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_KEY }}
+          aws-region: us-east-1 # Change to your actual EC2 region
+
+      # 3. Whitelist the runner's IP on your Security Group
+      - name: Whitelist Runner IP
+        run: |
+          aws ec2 authorize-security-group-ingress \
+            --group-id sg-0123456789abcdef0 \
+            --protocol tcp \
+            --port 22 \
+            --cidr ${{ steps.ip.outputs.ipv4 }}/32
+        # REPL_NOTE: Replace sg-0123456789abcdef0 with your actual Security Group ID
+
+      # 4. Execute your deployment
       - name: SSH Deploy
         uses: easingthemes/ssh-deploy@v5.1.0
         with:
           SSH_PRIVATE_KEY: ${{ secrets.EC2_KEY }}
           REMOTE_HOST: ${{ secrets.EC2_HOST }}
           REMOTE_USER: ${{ secrets.EC2_USER }}
-          SOURCE: "."          # Change to "." if deploying everything
-          TARGET: "/var/www/html" # Make sure this directory exists on your EC2
+          SOURCE: "."
+          TARGET: "/var/www/html"
+
+      # 5. ALWAYS remove the IP from the Security Group, even if the deployment fails
+      - name: Revoke Runner IP
+        if: always()
+        run: |
+          aws ec2 revoke-security-group-ingress \
+            --group-id sg-0123456789abcdef0 \
+            --protocol tcp \
+            --port 22 \
+            --cidr ${{ steps.ip.outputs.ipv4 }}/32
