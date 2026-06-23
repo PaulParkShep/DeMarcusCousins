@@ -4,11 +4,11 @@
   uses: easingthemes/ssh-deploy@v5.1.0
   with:
     # Private key part of an SSH key pair
-    SSH_PRIVATE_KEY: ${{ secrets.SuperSecret }}
+    SSH_PRIVATE_KEY: ${{ secrets.EC2_KEY }}
     # Remote host
-    REMOTE_HOST: ${{ secrets.SuperSecret }}
+    REMOTE_HOST: ${{ secrets.EC2_HOST }}
     # Remote user
-    REMOTE_USER: ${{ secrets.SuperSecret }}
+    REMOTE_USER: ${{ secrets.EC2_USER }}
     # Remote port
     REMOTE_PORT: # optional, default is 22
     # Source directory, path relative to `$GITHUB_WORKSPACE` root, eg: `dist/`
