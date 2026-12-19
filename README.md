@@ -1,1 +1,1 @@
-This is a private repo, how are you here?
+Basic website made for fun with friends :)
